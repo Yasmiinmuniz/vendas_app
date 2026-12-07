@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vendas_app/src/application/ui/ui_config.dart';
 
+import 'data/database/app_database.dart';
 import 'dependencies.dart';
 import 'features/client/client_list_page.dart';
 import 'features/client/client_form_page.dart';
@@ -15,12 +16,15 @@ import 'features/category/category_list_page.dart';
 import 'features/settings/settings_viewmodel.dart';
 
 class App extends StatelessWidget {
-  const App({super.key});
+  const App({super.key, required this.database});
+
+  /// Banco local compartilhado pelas fontes de dados do aplicativo.
+  final AppDatabase database;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: appProviders,
+      providers: appProviders(database),
       child: Consumer<SettingsViewModel>(
         builder: (context, settingsViewModel, child) {
           return MaterialApp(

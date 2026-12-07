@@ -1,5 +1,6 @@
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
+import 'package:vendas_app/src/application/theme/theme_viewmodel.dart';
 import 'package:vendas_app/src/data/datasources/local/category/category_memory_local_datasource.dart';
 import 'package:vendas_app/src/data/datasources/local/client/client_memory_local_datasource.dart';
 import 'package:vendas_app/src/data/datasources/local/order/order_memory_local_datasource.dart';
@@ -28,6 +29,10 @@ List<SingleChildWidget> get appProviders {
   final categoryRepository = CategoryRepositoryImpl(categoryDatasource);
 
   return [
+    // Estado global do tema (claro/escuro), compartilhado pelo app e pelo menu lateral
+    ChangeNotifierProvider(
+      create: (_) => ThemeViewModel(),
+    ),
     ChangeNotifierProvider(
       create: (_) => ClientViewModel(clientRepository)..loadClients(),
     ),
